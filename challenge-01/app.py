@@ -1,4 +1,4 @@
-import json
+import os
 import re
 import time
 
@@ -108,8 +108,10 @@ def main() -> None:
         print("Workflow output:", flush=True)
         print(state.serialized_output, flush=True)
 
-        # Keep the worker briefly alive so Dev Dashboard can inspect if attached.
-        time.sleep(2)
+        # Keep the worker alive when requested so Dev Dashboard can inspect Event History.
+        keep_alive = int(os.environ.get("KEEP_ALIVE_SECONDS", "2"))
+        if keep_alive > 0:
+            time.sleep(keep_alive)
     finally:
         wfr.shutdown()
 
