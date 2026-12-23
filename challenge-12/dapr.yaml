@@ -1,0 +1,11 @@
+version: 1
+common:
+  resourcesPath: ./components
+apps:
+  - appID: hangar
+    appDirPath: .
+    command: ["/Users/tokanani/advent-of-workflow/challenge-08/.venv/bin/python", "hangar.py"]
+  - appID: station
+    appDirPath: .
+    appPort: 8000
+    command: ["/Users/tokanani/advent-of-workflow/challenge-08/.venv/bin/python", "station.py"]
