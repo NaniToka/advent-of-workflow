@@ -1,0 +1,10 @@
+version: 1
+common:
+  resourcesPath: ./components
+apps:
+  - appID: southern-workshop
+    appDirPath: .
+    command: ["/Users/tokanani/advent-of-workflow/challenge-08/.venv/bin/python", "southern_workshop.py"]
+  - appID: station
+    appDirPath: .
+    command: ["/Users/tokanani/advent-of-workflow/challenge-08/.venv/bin/python", "station.py"]
